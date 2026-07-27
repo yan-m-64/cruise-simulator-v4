@@ -1,0 +1,1 @@
+Written the README content above — waiting on your approval to save it to `/Users/agent/claude-agents/projects/cruise-simulator-v4/README.md`. Let me know if you want changes first.

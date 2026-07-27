@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-07-27T21:26:33.765942+00:00",
+  "failed_stage": "browser",
+  "reason": "Browser: 0 console error(s), 1 page error(s)",
+  "validation_errors": [],
+  "repair_attempts": 0,
+  "recommendation": "Run /regenerate_stage cruise-simulator-v4 html to fix the most likely issue, or /repairapp cruise-simulator-v4 to attempt automatic repair.",
+  "claude_response_preview": ""
+}

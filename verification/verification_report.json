@@ -1,0 +1,20 @@
+{
+  "app_name": "cruise-simulator-v4",
+  "timestamp": "2026-07-27T21:38:24Z",
+  "result": "PASS",
+  "page_loaded": true,
+  "title": "Cruise Simulator V4",
+  "title_exists": true,
+  "console_errors": [],
+  "console_error_count": 0,
+  "page_errors": [],
+  "page_error_count": 0,
+  "start_button_clicked": true,
+  "post_click_console_errors": [],
+  "post_click_page_errors": [],
+  "desktop_screenshot": "/Users/agent/claude-agents/projects/cruise-simulator-v4/verification/desktop.png",
+  "mobile_screenshot": "/Users/agent/claude-agents/projects/cruise-simulator-v4/verification/mobile.png",
+  "screenshot_path": "/Users/agent/claude-agents/projects/cruise-simulator-v4/verification/desktop.png",
+  "warnings": [],
+  "smoke_issues": []
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cruise Simulator V4</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Start / voyage-setup screen ────────────────────────────── -->
+  <div id="start-screen">
+    <h1 id="game-title">Cruise Simulator V4</h1>
+    <p id="game-instructions">
+      Assign guests to cabins, match preferences, and keep everyone happy
+      before the departure clock hits zero.
+    </p>
+    <div class="setup-controls">
+      <label for="difficulty-selector">Difficulty</label>
+      <select id="difficulty-selector">
+        <option value="easy">Easy — 8 guests</option>
+        <option value="normal" selected>Normal — 14 guests</option>
+        <option value="hard">Hard — 20 guests</option>
+      </select>
+    </div>
+    <button id="start-btn">Begin Voyage</button>
+  </div>
+
+  <!-- ── Main game screen ────────────────────────────────────────── -->
+  <div id="game-screen" class="hidden">
+
+    <!-- Header HUD -->
+    <header id="game-header">
+      <span id="ship-name">MS Wanderlust</span>
+      <span id="current-port">Port: Departure</span>
+      <div id="departure-countdown" aria-label="Departure countdown">00:00</div>
+      <div id="satisfaction-meter" role="meter" aria-label="Average satisfaction">
+        <span id="satisfaction-value">0%</span>
+      </div>
+      <button id="pause-btn">Pause</button>
+    </header>
+
+    <!-- Main layout: manifest sidebar + deck plan -->
+    <div id="main-layout">
+
+      <!-- Guest manifest sidebar -->
+      <aside id="manifest-sidebar">
+        <h3>Guest Manifest</h3>
+        <div id="guest-list" role="list"></div>
+      </aside>
+
+      <!-- Deck plan area -->
+      <section id="deck-plan-area">
+        <nav id="deck-tabs" role="tablist" aria-label="Deck selector">
+          <button id="deck-tab-1" class="deck-tab active" role="tab"
+                  aria-selected="true"  aria-controls="deck-canvas">Deck 1</button>
+          <button id="deck-tab-2" class="deck-tab" role="tab"
+                  aria-selected="false" aria-controls="deck-canvas">Deck 2</button>
+          <button id="deck-tab-3" class="deck-tab" role="tab"
+                  aria-selected="false" aria-controls="deck-canvas">Deck 3</button>
+          <button id="deck-tab-4" class="deck-tab" role="tab"
+                  aria-selected="false" aria-controls="deck-canvas">Deck 4</button>
+        </nav>
+        <canvas id="deck-canvas" role="img"
+                aria-label="Deck plan — drag guest cards onto open cabins"></canvas>
+      </section>
+
+    </div><!-- /#main-layout -->
+
+    <!-- Event banner (hidden until an event fires) -->
+    <div id="event-banner" class="hidden" role="alert" aria-live="assertive">
+      <p id="event-message"></p>
+      <button id="event-resolve-btn">Resolve Now</button>
+    </div>
+
+  </div><!-- /#game-screen -->
+
+  <!-- ── Guest detail modal ──────────────────────────────────────── -->
+  <div id="guest-detail-modal" class="modal hidden"
+       role="dialog" aria-modal="true" aria-labelledby="guest-detail-name">
+    <div class="modal-content">
+      <h3 id="guest-detail-name"></h3>
+      <p  id="guest-detail-request"></p>
+      <div id="guest-satisfaction-history"></div>
+      <div class="modal-actions">
+        <button id="gift-btn">Give Apology Gift</button>
+        <button id="close-modal-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── End-of-voyage summary ───────────────────────────────────── -->
+  <div id="voyage-summary" class="hidden">
+    <h2>Voyage Complete!</h2>
+    <div id="star-rating" role="img" aria-label="Star rating"></div>
+    <p  id="final-score"></p>
+    <div id="testimonials-list"></div>
+    <button id="restart-btn">New Voyage</button>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

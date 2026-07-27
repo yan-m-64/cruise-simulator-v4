@@ -1,0 +1,52 @@
+{
+  "app_name": "cruise-simulator-v4",
+  "description": "a cruise simulator game\n\nCore promise: Across one voyage, from departure to final port, the player assigns cabins and manages guest satisfaction well enough to send the ship home with a five-star reputation instead of a mutiny.\nVisual style: Clean, sunlit isometric ship cross-section (think a Wes Anderson dollhouse ship cutaway) — warm brass and white deck rails, coral and teal accent colors for guest mood indicators, soft drop shadows on cabin cards, a hand-drawn passenger-portrait style so individual guests feel like characters rather than icons. UI reads like a ship's paper manifest — cream backgrounds, nautical rope dividers, no sci-fi or hard-edged dashboard charm.\n\nCore mechanic: The player works a live deck plan: unassigned guests sit in a dockside manifest queue as draggable name cards, each showing a speech-bubble request (quiet, near pool, budget, etc.). Dragging a card onto an open cabin instantly scores the match against cabin traits (deck level, noise, size, price tier) and ticks a per-guest satisfaction meter up or down with a visible number and sound cue. The deck plan itself is walkable/pannable, with every cabin door glowing a color-coded aura (green/yellow/red) so the player can read the ship's overall mood at a glance and spot problems before they escalate.\nGame loop: {'goal': \"Get every guest assigned to a cabin and keep the ship's average satisfaction above the mutiny threshold by the time the voyage ends at the final port.\", 'action': 'Drag manifest cards onto open cabins while reading speech-bubble requests; react to interrupt events (VIP discovery, double-booking, birthday/seasickness/anniversary) by reassigning cabins or granting amenities before a patience/departure timer expires.', 'reward': 'Satisfaction meter jumps, mood aura turns green, guest fires off a thank-you line; at voyage end, a star rating and individual testimonials letting the player see the downstream effect of each choice.', 'loss': 'If the departure clock hits zero with guests still unassigned, or average satisfaction crashes below threshold, the voyage ends early with a mutiny screen — no rating, no unlock, forced restart of that voyage (roster preserved for replay).'}\nControls: - Left-click + drag: pick up a guest card from the manifest, drop onto a cabin to assign\n- Left-click on an occupied cabin: opens guest detail panel\n- Right-click / long-press on an occupied cabin: unassign guest\n- Scroll wheel / two-finger drag: pan/zoom the deck plan\n- Number keys 1-4 / tab bar: jump directly to Deck 1-4 view\n- Spacebar: pause the departure clock for up to 5 seconds\n- E key / tap event banner: jump camera to an active special event\n- G key / gift icon on guest panel: spend an apology gift to boost a guest's mood\nProgression: Each voyage is a self-contained puzzle with a fixed (but re-playable) guest roster that grows in size and request complexity — early voyages are ~8 guests with single-trait requests (quiet, cheap), later voyages scale to 20+ guests with compound/conflicting requests (quiet AND near pool AND budget), tighter departure clocks, and higher event frequency (more VIPs, more double-bookings, more special events per voyage). Between voyages, a five-star result unlocks a new deck (e.g., Promenade Deck) or cabin type (Suite, Accessible Cabin, Family Berth) that expands the solution space for the next roster's request types — so late-game requests are specifically designed to be unsolvable without the decks/cabins unlocked from prior five-star runs.\n\nPlayer must be able to:\n  - player should drag a guest's name card onto an open cabin and watch a satisfaction meter tick up or down instantly based on the match\n  - player should overhear a guest's spoken request (\"i need a quiet cabin, away from the engine room\") as a speech-bubble hint before assigning them\n  - player should discover a vip guest mid-voyage and scramble to upgrade their cabin before their patience meter empties\n  - player should juggle a double-booking crisis where two guests are assigned the same cabin and must be resolved before the next port\n  - player should walk the ship's deck plan and see color-coded mood auras hovering over each cabin door\n  - player should trigger a special event (a birthday, a seasickness episode, an anniversary) that demands an on-the-spot cabin or amenity reassignment\n  - player should watch a guest's mood curve visibly recover after a well-timed room upgrade or apology gift\n  - player should hit a hard capacity wall and have to bump a low-priority guest to steerage, feeling the moral weight of that tradeoff",
+  "complexity": "standard",
+  "updates": "normal",
+  "template": "",
+  "style_preset": "",
+  "style_intensity": "",
+  "variation": "",
+  "asset_mode": "",
+  "game_assets": "",
+  "kenney_assets": {},
+  "vault_notes_used": [],
+  "asset_library_references": [],
+  "ui_pattern_references": [],
+  "publish_preference": null,
+  "status": "complete",
+  "completed_stages": [
+    "plan",
+    "html",
+    "css",
+    "js",
+    "readme"
+  ],
+  "current_stage": null,
+  "files_created": [
+    "plan.md",
+    "index.html",
+    "style.css",
+    "app.js",
+    "README.md"
+  ],
+  "last_error": null,
+  "stage_retry_counts": {},
+  "simplified_stages": [],
+  "current_substage": "js_init",
+  "completed_substages": [
+    "js_state",
+    "js_dom_refs",
+    "js_core_actions",
+    "js_render",
+    "js_events",
+    "js_validation_polish",
+    "js_init"
+  ],
+  "retry_count_by_substage": {},
+  "validation_status": "pass",
+  "browser_verification_status": "pass",
+  "quality_status": "pass",
+  "created_at": "2026-07-27T21:19:12Z",
+  "updated_at": "2026-07-27T21:38:29Z"
+}

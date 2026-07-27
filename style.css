@@ -1,0 +1,343 @@
+/* ── Cruise design tokens ────────────────────────────────────────────────── */
+:root {
+  --cream:       #faf3e3;
+  --cream-deep:  #f0e5c8;
+  --paper:       #fffdf7;
+  --navy:        #1b2a4a;
+  --navy-mid:    #243558;
+  --navy-light:  #3d5278;
+  --brass:       #b8873a;
+  --brass-dark:  #8a621f;
+  --brass-light: #e3c07f;
+  --ink:         #3a2f22;
+  --ink-soft:    #6b5c47;
+  --rope:        #c9a97a;
+  --coral:       #e87c5a;
+  --teal:        #3aada8;
+  --green-mood:  #5aad6e;
+  --amber-mood:  #e6a830;
+  --red-mood:    #c0392b;
+  --shadow:      0 2px 8px rgba(27,42,74,0.18);
+  --shadow-lg:   0 4px 20px rgba(27,42,74,0.28);
+  --radius:      6px;
+  --radius-lg:   12px;
+  --gap:         1rem;
+  --header-h:    3.5rem;
+  --sidebar-w:   260px;
+}
+
+/* ── Reset ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  background: var(--navy);
+  color: var(--ink);
+  font-family: 'Georgia', 'Times New Roman', serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* ── Screen management ───────────────────────────────────────────────────── */
+.hidden { display: none !important; }
+
+/* ── Start / voyage-setup screen ─────────────────────────────────────────── */
+#start-screen {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 100%);
+  padding: 2rem var(--gap);
+  text-align: center;
+  color: var(--cream);
+}
+#game-title {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  color: var(--brass-light);
+  text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.02em;
+}
+#game-instructions {
+  color: var(--cream-deep);
+  max-width: 480px;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  font-size: 1.05rem;
+}
+.setup-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  width: 100%;
+  max-width: 320px;
+}
+.setup-controls label {
+  color: var(--cream-deep);
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ── Main game screen ────────────────────────────────────────────────────── */
+#game-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: var(--cream);
+}
+
+/* ── Game header / HUD ───────────────────────────────────────────────────── */
+#game-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1.25rem;
+  height: var(--header-h);
+  background: var(--navy);
+  color: var(--cream);
+  flex-shrink: 0;
+  box-shadow: var(--shadow);
+  font-size: 0.9rem;
+  flex-wrap: wrap;
+}
+#ship-name         { font-weight: 700; color: var(--brass-light); font-size: 1rem; }
+#current-port      { color: var(--cream-deep); }
+#departure-countdown {
+  font-family: 'Courier New', monospace;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--coral);
+  min-width: 5ch;
+  text-align: right;
+  letter-spacing: 0.08em;
+}
+#satisfaction-meter {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--cream-deep);
+  font-size: 0.85rem;
+}
+#satisfaction-value { font-weight: 700; color: var(--green-mood); }
+
+/* ── Main layout ─────────────────────────────────────────────────────────── */
+#main-layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ── Manifest sidebar ────────────────────────────────────────────────────── */
+#manifest-sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  background: var(--paper);
+  border-right: 2px solid var(--rope);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#manifest-sidebar h3 {
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--cream-deep);
+  flex-shrink: 0;
+}
+#guest-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* ── Deck plan area ──────────────────────────────────────────────────────── */
+#deck-plan-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream-deep);
+  overflow: hidden;
+}
+
+/* ── Deck tabs ───────────────────────────────────────────────────────────── */
+#deck-tabs {
+  display: flex;
+  gap: 0;
+  background: var(--navy-mid);
+  padding: 0;
+  flex-shrink: 0;
+  border-bottom: 2px solid var(--brass);
+}
+.deck-tab {
+  flex: 1;
+  background: transparent;
+  color: var(--cream-deep);
+  border: none;
+  border-radius: 0;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  min-height: 40px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+.deck-tab:last-child { border-right: none; }
+.deck-tab:hover  { background: rgba(255,255,255,0.08); color: var(--cream); }
+.deck-tab.active,
+.deck-tab[aria-selected="true"] {
+  background: var(--brass);
+  color: var(--navy);
+  font-weight: 700;
+}
+
+/* ── Deck canvas ─────────────────────────────────────────────────────────── */
+#deck-canvas {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  cursor: grab;
+  background: repeating-linear-gradient(
+    0deg, var(--cream-deep) 0, var(--cream-deep) 29px, var(--rope) 29px, var(--rope) 30px
+  );
+}
+#deck-canvas:active { cursor: grabbing; }
+
+/* ── Event banner ────────────────────────────────────────────────────────── */
+#event-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--navy);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+  gap: 1rem;
+  box-shadow: 0 -3px 12px rgba(0,0,0,0.3);
+  z-index: 100;
+  animation: slideUp 0.25s ease;
+}
+#event-message    { flex: 1; font-size: 0.95rem; }
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+/* ── Guest detail modal ──────────────────────────────────────────────────── */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(27,42,74,0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: var(--gap);
+  backdrop-filter: blur(2px);
+}
+.modal-content {
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--rope);
+}
+.modal-content h3 { font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--navy); }
+.modal-actions    { display: flex; gap: 0.75rem; margin-top: 1rem; justify-content: flex-end; }
+#guest-detail-request        { color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 0.5rem; }
+#guest-satisfaction-history  { font-size: 0.85rem; color: var(--ink-soft); min-height: 2rem; }
+
+/* ── Voyage summary screen ───────────────────────────────────────────────── */
+#voyage-summary {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 100%);
+  color: var(--cream);
+  padding: 2rem var(--gap);
+  text-align: center;
+}
+#voyage-summary h2  { font-size: clamp(1.8rem, 5vw, 3rem); color: var(--brass-light); margin-bottom: 1rem; }
+#star-rating        { font-size: 2.5rem; margin-bottom: 0.75rem; }
+#final-score        { font-size: 1.1rem; color: var(--cream-deep); margin-bottom: 1.5rem; }
+#testimonials-list  { max-width: 480px; text-align: left; font-size: 0.9rem; color: var(--cream-deep); line-height: 1.7; margin-bottom: 1.5rem; }
+
+/* ── Buttons (nautical theme) ────────────────────────────────────────────── */
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brass);
+  color: var(--navy);
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.7rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+  font-family: inherit;
+  letter-spacing: 0.02em;
+  transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button:hover  { background: var(--brass-light); box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
+button:active { transform: scale(0.97); }
+button:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+#start-btn   { padding: 0.85rem 2.5rem; font-size: 1.1rem; }
+#restart-btn { background: var(--navy-light); color: var(--cream); }
+#restart-btn:hover { background: var(--navy-mid); }
+#pause-btn,
+#close-modal-btn { background: transparent; color: var(--cream); border: 1px solid rgba(255,255,255,0.3); }
+#pause-btn:hover,
+#close-modal-btn:hover { background: rgba(255,255,255,0.1); }
+#event-resolve-btn { background: var(--coral); color: white; flex-shrink: 0; }
+#event-resolve-btn:hover { background: #d0643e; }
+#gift-btn { background: var(--teal); color: white; }
+#gift-btn:hover { background: #2e9690; }
+
+/* ── Selects ─────────────────────────────────────────────────────────────── */
+select {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--rope);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
+  width: 100%;
+  max-width: 280px;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  :root { --sidebar-w: 180px; }
+  #game-header { font-size: 0.8rem; padding: 0 0.75rem; gap: 0.5rem; }
+  #departure-countdown { font-size: 1.1rem; }
+}
+@media (max-width: 520px) {
+  #main-layout { flex-direction: column; }
+  #manifest-sidebar { width: 100%; height: 30vh; border-right: none; border-bottom: 2px solid var(--rope); }
+  #deck-plan-area { flex: 1; }
+}
